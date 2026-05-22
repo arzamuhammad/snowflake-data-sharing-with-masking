@@ -1,0 +1,39 @@
+title: "Snowflake Secure Data Sharing with Dynamic Data Masking"
+subtitle: "Provider account masks PII before sharing data to Consumer account"
+width: 1920
+height: 1080
+scale: 2
+theme: light
+columns:
+  - title: "1. Source Data"
+    accent: snowflake
+    nodes:
+      - {icon: "snowflake:RA_File_CSV", label: "Raw CSV/JSON", sub: "Customer & PII data"}
+      - {icon: "snowflake:RA_Snowflake_Database", label: "Provider DB", sub: "PROVIDER_DB.RAW"}
+  - title: "2. Data Preparation"
+    accent: snowflake
+    nodes:
+      - {icon: "snowflake:RA_Stage", label: "Internal Stage", sub: "Load files via PUT/COPY"}
+      - {icon: "snowflake:RA_Table", label: "Customer Table", sub: "Cleansed schema"}
+      - {icon: "snowflake:RA_Virtual_Warehouse", label: "Warehouse", sub: "Compute"}
+  - title: "3. Governance & Masking"
+    accent: snowflake
+    nodes:
+      - {icon: "snowflake:RA_Policy_Masking", label: "Masking Policy", sub: "Hash/redact PII columns"}
+      - {icon: "snowflake:RA_Tag", label: "Tags", sub: "PII / Sensitive"}
+      - {icon: "snowflake:RA_Role_Security_Admin", label: "RBAC", sub: "Provider roles"}
+      - {icon: "snowflake:Horizon", label: "Horizon", sub: "Catalog & lineage"}
+  - title: "4. Secure Share"
+    accent: snowflake
+    nodes:
+      - {icon: "snowflake:RA_View_Secure", label: "Secure View", sub: "Reads masked data"}
+      - {icon: "snowflake:Marketplace", label: "Outbound Share", sub: "CREATE SHARE + GRANT"}
+      - {icon: "snowflake:Cube", label: "Provider Account", sub: "SFSEAPAC-ARDIYANMUHAMMAD"}
+  - title: "5. Consumer"
+    accent: snowflake
+    nodes:
+      - {icon: "snowflake:Cube", label: "Consumer Account", sub: "AK51133"}
+      - {icon: "snowflake:RA_Snowflake_Database", label: "Shared DB", sub: "CREATE DATABASE FROM SHARE"}
+      - {icon: "snowflake:Users", label: "Consumer Users", sub: "Read-only access"}
+edges: {auto: true}
+footer: "Powered by Snowflake AI Data Cloud — Secure Data Sharing"
